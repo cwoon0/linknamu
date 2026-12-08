@@ -3,18 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  /* 크림 → 은은한 로열 블루 */
+  --bg-gradient: linear-gradient(
+    165deg,
+    #fdf8ee 0%,
+    #f1f2f6 38%,
+    #c7d5f3 72%,
+    #9db5ea 100%
+  );
 }
 
 .dark {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #e8ecf8;
+  --bg-gradient: linear-gradient(
+    165deg,
+    #0b1020 0%,
+    #101a3a 45%,
+    #1b2d6b 100%
+  );
+}
 
 body {
   color: var(--foreground);
-  background: var(--background);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 @layer utilities {

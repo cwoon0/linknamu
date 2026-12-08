@@ -2,6 +2,8 @@ export type LinkItem = {
   id: string;
   title: string;
   url: string;
+  /** 제목 앞에 표시할 아이콘 (이모지 대신 SVG 로고) */
+  icon?: "instagram" | "blog" | "mailbox";
 };
 
 export type Profile = {
@@ -13,12 +15,12 @@ export type Profile = {
 };
 
 export const profile: Profile = {
-  name: "홍길동",
-  bio: "세계 최강 바이브코더",
-  image: "",
+  name: "최운영",
+  bio: "경북의대 4대 학생회장 | AI 개발도 열심히 배워요",
+  image: "/profile.png",
   links: [
-    { id: "instagram", title: "Instagram", url: "https://www.instagram.com" },
-    { id: "blog", title: "블로그", url: "https://velog.io" },
-    { id: "github", title: "GitHub", url: "https://github.com" },
+    { id: "instagram", title: "Instagram", url: "https://instagram.com/woon___0", icon: "instagram" },
+    { id: "blog", title: "블로그", url: "https://blog.naver.com/cwoon0", icon: "blog" },
+    { id: "email", title: "이메일", url: "mailto:cwoon099@gmail.com", icon: "mailbox" },
   ],
 };
