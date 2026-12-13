@@ -10,11 +10,11 @@ export const dynamic = "force-dynamic"; // 클릭 수를 항상 최신으로
 export default async function Home() {
   const counts = await getClickCounts();
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-4 py-12">
+    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-6 py-14 sm:px-8">
       <ThemeToggle />
       <ProfileHeader name={profile.name} bio={profile.bio} image={profile.image} />
       <MusicCard title={music.title} artist={music.artist} url={music.url} />
-      <hr className="my-8 border-slate-200 dark:border-slate-800" />
+      <hr className="my-10 border-0 border-t border-slate-900/5 dark:border-white/10" />
       <ul className="flex flex-col gap-5">
         {links.map((link) => (
           <li key={link.id}>

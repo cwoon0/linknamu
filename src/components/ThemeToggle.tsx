@@ -23,18 +23,16 @@ export default function ThemeToggle() {
       aria-checked={dark}
       aria-label="다크 모드"
       onClick={toggle}
-      className={`fixed right-4 top-4 flex h-8 w-16 items-center rounded-full border p-1 shadow-sm transition-colors duration-300 ${
-        dark ? "border-slate-700 bg-slate-800" : "border-blue-200 bg-blue-200"
+      className={`fixed right-5 top-5 h-[31px] w-[51px] rounded-full transition-colors duration-300 ${
+        dark ? "bg-blue-500" : "bg-slate-300/80"
       }`}
     >
       <span
-        className={`flex h-6 w-6 items-center justify-center rounded-full bg-white text-sm shadow transition-transform duration-300 ${
-          dark ? "translate-x-8" : "translate-x-0"
+        className={`absolute left-[2px] top-[2px] h-[27px] w-[27px] rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.15),0_1px_1px_rgba(0,0,0,0.16)] transition-transform duration-300 ease-out ${
+          dark ? "translate-x-5" : "translate-x-0"
         }`}
         aria-hidden
-      >
-        {dark ? "🌙" : "☀️"}
-      </span>
+      />
     </button>
   );
 }
