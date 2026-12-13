@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
-
-type Props = { id: string; title: string; url: string; initialCount?: number };
+type Props = { id: string; title: string; url: string; count: number; onVisit: (id: string) => void };
 
 const iconClass = "h-5 w-5 shrink-0 text-blue-500";
 
@@ -35,29 +33,19 @@ function Icon({ id }: { id: string }) {
   }
 }
 
-export default function LinkCard({ id, title, url, initialCount = 0 }: Props) {
-  const [count, setCount] = useState(initialCount);
-
-  const handleClick = () => {
-    setCount((c) => c + 1); // 낙관적 업데이트
-    fetch("/api/click", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-      keepalive: true, // 새 탭 이동 중에도 요청 유지
-    }).catch(() => {});
-  };
-
+export default function LinkCard({ id, title, url, count, onVisit }: Props) {
   return (
     <a
       href={url}
       {...(url.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-      onClick={handleClick}
-      className="flex w-full items-center justify-center gap-2 rounded-3xl border border-white/70 bg-white/50 px-6 py-[1.125rem] text-center font-medium shadow-[0_8px_32px_-12px_rgba(30,64,120,0.25)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:bg-white/70 hover:shadow-[0_12px_36px_-12px_rgba(30,64,120,0.32)] dark:border-white/10 dark:bg-white/5 dark:shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)] dark:hover:bg-white/10"
+      onClick={() => onVisit(id)}
+      className="relative flex w-full items-center justify-center gap-2 rounded-3xl border border-white/70 bg-white/50 py-[1.125rem] pl-6 pr-16 text-center font-medium shadow-[0_8px_32px_-12px_rgba(30,64,120,0.25)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:bg-white/70 hover:shadow-[0_12px_36px_-12px_rgba(30,64,120,0.32)] dark:border-white/10 dark:bg-white/5 dark:shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)] dark:hover:bg-white/10"
     >
       <Icon id={id} />
       <span>{title}</span>
-      <span className="text-xs font-normal text-blue-500">{count.toLocaleString()}회</span>
+      <span className="absolute right-5 top-1/2 -translate-y-1/2 text-xs font-normal tabular-nums text-slate-400 dark:text-slate-500">
+        {count.toLocaleString()}회
+      </span>
     </a>
   );
 }

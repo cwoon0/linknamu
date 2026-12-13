@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { links } from "@/data/profile";
-import { clicksCollection } from "@/lib/mongodb";
+import { clicksCollection, getClickCounts } from "@/lib/mongodb";
+
+export const dynamic = "force-dynamic";
+
+// 모든 링크의 클릭 수를 한 번에 반환
+export async function GET() {
+  return NextResponse.json({ counts: await getClickCounts() }, { headers: { "Cache-Control": "no-store" } });
+}
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
